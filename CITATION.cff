@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Label provenance in external validation: code, analysis plan and supplementary files"
+type: software
+license: MIT
+repository-code: "https://github.com/GITHUB-USERNAME/cxr-label-provenance"
+authors:
+  - family-names: Alam
+    given-names: Rakibul
+    affiliation: "Faculty of Information Science and Technology, Multimedia University, Malaysia"
+  - family-names: Sayeed
+    given-names: Md. Shohel
+    affiliation: "Centre for Intelligent Cloud Computing, Multimedia University, Malaysia"
+  - family-names: Abdul Razak
+    given-names: Siti Fatimah Binti
+    affiliation: "Centre for Intelligent Cloud Computing, Multimedia University, Malaysia"
+  - family-names: Altahat
+    given-names: Salahiddin Hassan
+    affiliation: "Faculty of Science and Information Technology, Al-Zaytoonah University of Jordan, Jordan"
+  - family-names: Kanan
+    given-names: Tarek Ghazi
+    affiliation: "Faculty of Science and Information Technology, Al-Zaytoonah University of Jordan, Jordan"
+preferred-citation:
+  type: article
+  title: "Label Provenance in External Validation: A Same-Image Study of Report-Mined Labels and Chest Radiograph Pneumonia Classifiers"
+  journal:
+  status: submitted
+  authors:
+    - family-names: Alam
+      given-names: Rakibul
+    - family-names: Sayeed
+      given-names: Md. Shohel
+    - family-names: Abdul Razak
+      given-names: Siti Fatimah Binti
+    - family-names: Altahat
+      given-names: Salahiddin Hassan
+    - family-names: Kanan
+      given-names: Tarek Ghazi

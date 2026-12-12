@@ -1,0 +1,51 @@
+{
+ "direction": "kermany",
+ "n_bad_age": 0,
+ "splits": {
+  "test": [
+   600,
+   380
+  ],
+  "train": [
+   4273,
+   3242
+  ],
+  "val": [
+   755,
+   573
+  ]
+ },
+ "external": {
+  "nih": [
+   2837,
+   56
+  ],
+  "rsna": [
+   5837,
+   2955
+  ]
+ },
+ "n_models": 19,
+ "n_seeds": 3,
+ "nih_selection": [
+  5724,
+  1431
+ ],
+ "nih_leak_removed": 3,
+ "nih_arm": [
+  5721,
+  1430
+ ],
+ "reread": 1455,
+ "reread_in_pool": 0,
+ "covered": [
+  1455,
+  891,
+  474
+ ],
+ "covered_classes": {
+  "No Lung Opacity / Not Normal": 503,
+  "Normal": 478,
+  "Lung Opacity": 474
+ }
+}

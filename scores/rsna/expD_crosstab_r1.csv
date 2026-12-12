@@ -1,0 +1,4 @@
+label,Lung Opacity,No Lung Opacity / Not Normal,Normal,total
+NIH No Finding,28,163,193,384
+NIH Pneumonia,155,325,87,567
+total,183,488,280,951

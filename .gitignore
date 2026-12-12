@@ -1,0 +1,29 @@
+# credentials: never commit
+kaggle.json
+.env
+*.key
+
+# data, checkpoints and run outputs
+data/
+datasets/
+checkpoints/
+runs/
+results/
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.zip
+# exception: the per-image model scores released with the paper (scores/, about 4 MB)
+!scores/**/*.npz
+
+# Python and editor clutter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db

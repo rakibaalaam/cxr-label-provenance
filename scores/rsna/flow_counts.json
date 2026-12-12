@@ -1,0 +1,52 @@
+{
+ "direction": "rsna",
+ "n_bad_age": 0,
+ "splits": {
+  "test": [
+   1443,
+   731
+  ],
+  "train": [
+   6731,
+   3411
+  ],
+  "val": [
+   1443,
+   750
+  ]
+ },
+ "external": {
+  "kermany": [
+   5628,
+   4195
+  ],
+  "nih": [
+   2736,
+   50
+  ]
+ },
+ "n_models": 19,
+ "n_seeds": 3,
+ "nih_selection": [
+  5724,
+  1431
+ ],
+ "nih_leak_removed": 692,
+ "nih_arm": [
+  5032,
+  1095
+ ],
+ "reread": 952,
+ "reread_in_pool": 1,
+ "covered": [
+  951,
+  567,
+  183
+ ],
+ "covered_patient_disjoint": 469,
+ "covered_classes": {
+  "No Lung Opacity / Not Normal": 488,
+  "Normal": 280,
+  "Lung Opacity": 183
+ }
+}

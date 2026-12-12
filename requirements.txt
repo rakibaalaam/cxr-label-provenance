@@ -1,0 +1,21 @@
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+statsmodels>=0.14
+scikit-learn>=1.3
+torch>=2.0
+torchvision>=0.15
+pillow>=10.0
+matplotlib>=3.7
+tqdm>=4.65
+
+# Model zoo (frozen encoders + fine-tuned backbones)
+timm>=1.0
+transformers>=4.40          # Rad-DINO, BiomedCLIP
+open_clip_torch>=2.24       # BiomedCLIP variants
+
+# Near-duplicate detection across domains (MD5 alone is insufficient)
+imagehash>=4.3
+
+# Lung segmentation (inference only, masks cached once)
+segmentation-models-pytorch>=0.3
