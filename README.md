@@ -70,62 +70,6 @@ python -m pytest tests/test_notebook_exec.py tests/test_smoke.py
 python tests/e2e_notebook.py --workdir <empty folder> --scenario <name>
 ```
 
-## Reproducing the paper's figures, tables and post hoc summaries
-
-Every number in the paper comes from the notebook's result tables, collected in
-`supplementary/Supplementary_File_S2.xlsx`. The scripts in `manuscript/` read only that workbook
-(they need `openpyxl`, `numpy`, `matplotlib` and, for the tables, `python-docx`):
-
-```
-python manuscript/derived_stats_medin.py supplementary/Supplementary_File_S2.xlsx manuscript/derived_stats_medin.json
-python manuscript/make_figures_medin.py supplementary/Supplementary_File_S2.xlsx figures
-```
-
-`derived_stats_medin.py` recomputes the exploratory post hoc summaries (Table S53 in the workbook;
-`DEVIATIONS.md` #12); `make_figures_medin.py` reads its output from `manuscript/`, so keep the
-file name. `make_figures_medin.py` redraws Figures 1 to 5 and Supplementary Figures S47 and S48 at
-their printed size (600 dpi PNG and TIFF, and vector PDF); run from this workbook, it reproduces the
-submitted figures exactly. `tables_medin.py` holds the specifications of Tables 1 to 5 and checks the
-reported verdicts against the notebook's verdict table (Table S52).
-
-`make_figures_medin.py` and `tables_medin.py` also read `manuscript/image_level_medin.json`, the
-output of the image-level analyses below.
-
-## Reproducing D-P5 and the image-level analyses
-
-`manuscript/image_level_medin.py` computes D-P5, the patient-level bootstrap, the three-class noise
-model (Equation 3), the operating-point analysis and the other adjudicated findings (Tables S54 to
-S58; `DEVIATIONS.md` #13) from the per-image scores in `scores/`. It needs `numpy`, `pandas` and
-`scipy`, and three public files that are not redistributed here:
-
-- RSNA's mapping file:
-  https://s3.amazonaws.com/east1.public.rsna.org/AI/2018/pneumonia-challenge-dataset-mappings_2018.json
-- RSNA's adjudicated annotations:
-  https://s3.amazonaws.com/east1.public.rsna.org/AI/2018/pneumonia-challenge-annotations-adjudicated-kaggle_2018.json
-- the adjudicated labels of Majkowska et al. (2020), as redistributed with torchxrayvision:
-  https://github.com/mlmed/torchxrayvision/raw/master/torchxrayvision/data/google2019_nih-chest-xray-labels.csv.gz
-
-```
-python manuscript/image_level_medin.py scores/kermany scores/rsna pneumonia-challenge-dataset-mappings_2018.json pneumonia-challenge-annotations-adjudicated-kaggle_2018.json google2019_nih-chest-xray-labels.csv.gz image_level_medin.json
-```
-
-The script first rebuilds the RSNA/STR reference with the notebook's rules and stops unless it
-reproduces every published same-image AUC, flow count and cross-tabulation; the SHA-256 of each
-input is written to the output. Run as above, it reproduces `manuscript/image_level_medin.json`
-byte for byte (about one minute on a laptop). Point the first two arguments at the notebook's own
-`results/` folders to run it on a new pair of runs.
-
-## Checking the references
-
-The reference list was checked against live Crossref records (only the DOIs are sent):
-
-```
-python manuscript/crossref_fetch_medin.py crossref_live.json
-python manuscript/make_refs_medin.py crossref_live.json refs_medin.py
-```
-
-The second command stops if a hand-entered volume, issue or page disagrees with Crossref.
-
 ## Citation
 
 See `CITATION.cff`. Please cite the paper once published.
